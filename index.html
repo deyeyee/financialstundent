@@ -1,0 +1,688 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6F7F4">
+  <title>TemanUang — Personal Finance</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="topbar-inner">
+
+    <button class="mobile-menu-button icon-button" id="mobileMenuButton" onclick="toggleSidebar()" aria-label="Buka menu">
+      ☰
+    </button>
+
+    <div class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <div class="brand-name">Teman<span>Uang</span></div>
+        <div class="brand-subtitle">PERSONAL FINANCE</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span class="top-date" id="topDateLabel"></span>
+
+      <button class="icon-button" id="themeButton" onclick="toggleTheme()" title="Ganti tema">
+        ☾
+      </button>
+
+      <div id="userChip" class="user-chip hidden">
+        <div class="user-avatar" id="userAvatar">T</div>
+        <span id="userChipName">Pengguna</span>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- AUTHENTICATION -->
+<main id="authArea" class="auth-area">
+
+  <!-- LOGIN -->
+  <section id="authScreen" class="screen active">
+    <div class="auth-container">
+      <div class="card auth-card">
+
+        <div class="auth-brand">
+          <div class="auth-brand-mark">T</div>
+          <h1 class="auth-heading">Selamat datang!</h1>
+          <p class="auth-description">
+            Kelola keuangan pribadi dengan lebih teratur dan terencana bersama TemanUang.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="Masukkan email" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password">
+        </div>
+
+        <button class="main-button" onclick="login()">Masuk ke Akun</button>
+
+        <p id="authMessage" class="message"></p>
+
+        <div class="auth-divider"></div>
+
+        <p class="auth-switch">
+          Kamu belum punya akunnya?
+          <button onclick="showAuth('register')">Bikin di sini ya</button>
+        </p>
+
+        <p class="auth-footnote">TemanUang · Teman mengelola keuanganmu</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="registerScreen" class="screen">
+    <div class="auth-container">
+      <div class="card auth-card">
+
+        <div class="auth-brand">
+          <div class="auth-brand-mark">T</div>
+          <h1 class="auth-heading">Buat akun baru</h1>
+          <p class="auth-description">
+            Mulai perjalanan mengelola keuanganmu bersama TemanUang.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="registerName">Nama</label>
+          <input id="registerName" placeholder="Masukkan nama lengkap" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input type="email" id="registerEmail" placeholder="Masukkan email" autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" placeholder="Buat password (minimal 6 karakter)" autocomplete="new-password">
+        </div>
+
+        <button class="main-button" onclick="register()">Buat Akun</button>
+
+        <p id="registerMessage" class="message"></p>
+
+        <div class="auth-divider"></div>
+
+        <p class="auth-switch">
+          Sudah punya akun?
+          <button onclick="showAuth('login')">Masuk di sini</button>
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INITIAL BUDGET -->
+  <section id="budgetScreen" class="screen">
+    <div class="auth-container">
+      <div class="card auth-card">
+
+        <div class="auth-brand">
+          <div class="auth-brand-mark">◈</div>
+          <h1 class="auth-heading" id="budgetTitle">Anggaran Bulanan</h1>
+          <p class="auth-description" id="budgetDescription">
+            Tentukan jumlah anggaran yang kamu miliki untuk satu bulan.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="monthlyBudget">Anggaran Bulanan (Rp)</label>
+          <input type="number" id="monthlyBudget" min="0" placeholder="Contoh: 1500000">
+        </div>
+
+        <button class="main-button" onclick="saveBudget()">Simpan Anggaran</button>
+
+        <button id="cancelBudgetButton" class="secondary-button hidden" onclick="cancelBudgetEdit()" style="width:100%;margin-top:10px">
+          Batal
+        </button>
+
+        <p id="budgetMessage" class="message"></p>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MAIN APPLICATION -->
+<div id="appLayout" class="app-layout hidden">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+
+    <div class="sidebar-heading">
+      <span>MENU UTAMA</span>
+    </div>
+
+    <nav class="sidebar-navigation" id="sideNavigation">
+
+      <button class="nav-button active" data-page="dashboardPage" onclick="navigatePage('dashboardPage',this)">
+        <span class="nav-icon">⌂</span>
+        <span>Dashboard</span>
+      </button>
+
+      <button class="nav-button" data-page="budgetPage" onclick="navigatePage('budgetPage',this)">
+        <span class="nav-icon">◈</span>
+        <span>Anggaran</span>
+      </button>
+
+      <button class="nav-button" data-page="limitPage" onclick="navigatePage('limitPage',this)">
+        <span class="nav-icon">◎</span>
+        <span>Batas Pengeluaran</span>
+      </button>
+
+      <button class="nav-button" data-page="transactionPage" onclick="navigatePage('transactionPage',this)">
+        <span class="nav-icon">⇄</span>
+        <span>Transaksi</span>
+      </button>
+
+      <button class="nav-button" data-page="chartPage" onclick="navigatePage('chartPage',this)">
+        <span class="nav-icon">▥</span>
+        <span>Grafik</span>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="sidebar-profile">
+        <div class="user-avatar" id="sidebarAvatar">T</div>
+        <div class="sidebar-profile-info">
+          <strong id="sidebarUserName">Pengguna</strong>
+          <span>Personal Account</span>
+        </div>
+      </div>
+
+      <button class="sidebar-logout" onclick="logout()">
+        <span>↗</span>
+        Keluar dari Akun
+      </button>
+
+    </div>
+
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+  <!-- FLOATING TRANSACTION BUTTON -->
+  <button
+    id="floatingTransactionButton"
+    class="floating-transaction-button hidden"
+    type="button"
+    onclick="navigatePage('transactionPage')"
+    aria-label="Mau catet pengeluarannya?"
+  >
+    <span class="floating-plus" aria-hidden="true">＋</span>
+    <span>Mau catet pengeluarannya?</span>
+  </button>
+
+  <!-- PAGE CONTENT -->
+  <main class="main-content">
+
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboardPage" class="app-page active">
+
+      <div class="welcome-row">
+        <div>
+          <span class="page-eyebrow">RINGKASAN KEUANGAN</span>
+          <h1 id="welcomeText">Halo!</h1>
+          <p>Kelola keuanganmu dengan lebih tenang dan terencana.</p>
+        </div>
+
+        <div class="date-label" id="currentDateLabel"></div>
+      </div>
+
+      <div class="budget-hero">
+        <div class="hero-content">
+          <p class="hero-label">Total Anggaran Bulanan</p>
+          <p class="hero-number" id="displayBudget">Rp0</p>
+          <div class="hero-note">Anggaran yang tersedia untuk bulan ini</div>
+        </div>
+
+        <button class="hero-edit" onclick="openBudgetEditor()">
+          ✎ Edit Anggaran
+        </button>
+      </div>
+
+      <div class="summary-grid">
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Total Pemasukan</p>
+            <div class="summary-icon">↗</div>
+          </div>
+          <p class="summary-value" id="totalIncome">Rp0</p>
+          <p class="summary-caption">Bulan berjalan</p>
+        </div>
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Pengeluaran</p>
+            <div class="summary-icon red">↘</div>
+          </div>
+          <p class="summary-value" id="totalExpense">Rp0</p>
+          <div class="usage-text" id="expenseUsage">Terpakai 0%</div>
+          <div class="expense-progress">
+            <div class="expense-progress-fill" id="expenseProgress"></div>
+          </div>
+        </div>
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Sisa Anggaran</p>
+            <div class="summary-icon gold">◈</div>
+          </div>
+          <p class="summary-value" id="remainingBudget">Rp0</p>
+          <p class="summary-caption">Pemasukan dikurangi pengeluaran</p>
+        </div>
+
+      </div>
+
+      <div class="dashboard-lower-grid">
+
+        <div class="card dashboard-info-card">
+          <div class="section-heading">
+            <div>
+              <h2>Ringkasan Aktivitas</h2>
+              <p>Kondisi keuangan bulan ini.</p>
+            </div>
+          </div>
+
+          <div class="quick-stat-list">
+            <div class="quick-stat">
+              <span>Total pemasukan</span>
+              <strong id="dashboardIncome">Rp0</strong>
+            </div>
+            <div class="quick-stat">
+              <span>Total pengeluaran</span>
+              <strong id="dashboardExpense">Rp0</strong>
+            </div>
+            <div class="quick-stat">
+              <span>Sisa dana</span>
+              <strong id="dashboardRemaining">Rp0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card dashboard-info-card">
+          <div class="section-heading">
+            <div>
+              <h2>Batas Pengeluaran</h2>
+              <p>Pantau batas pengeluaranmu.</p>
+            </div>
+          </div>
+
+          <div id="dashboardLimitSummary">
+            <div class="empty">Belum ada batas pengeluaran.</div>
+          </div>
+
+          <button class="secondary-button full-width-button" onclick="navigatePage('limitPage')">
+            Lihat Batas Pengeluaran
+          </button>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Transaksi Terbaru</h2>
+          <p>Aktivitas keuangan terakhir.</p>
+        </div>
+        <button class="text-button" onclick="navigatePage('transactionPage')">
+          Lihat Semua →
+        </button>
+      </div>
+
+      <div class="card">
+        <div id="dashboardRecentTransactions" class="transaction-list">
+          <div class="empty">Belum ada transaksi.</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BUDGET PAGE -->
+    <section id="budgetPage" class="app-page">
+
+      <div class="page-header">
+        <div>
+          <span class="page-eyebrow">PERENCANAAN KEUANGAN</span>
+          <h1>Anggaran</h1>
+          <p>Atur dan pantau anggaran keuangan bulananmu.</p>
+        </div>
+      </div>
+
+      <div class="budget-hero">
+        <div class="hero-content">
+          <p class="hero-label">Anggaran Bulan Ini</p>
+          <p class="hero-number" id="budgetPageAmount">Rp0</p>
+          <div class="hero-note">Anggaran yang telah kamu tetapkan</div>
+        </div>
+
+        <button class="hero-edit" onclick="openBudgetEditor()">
+          ✎ Edit Anggaran
+        </button>
+      </div>
+
+      <div class="summary-grid budget-summary-grid">
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Pemasukan</p>
+            <div class="summary-icon">↗</div>
+          </div>
+          <p class="summary-value" id="budgetIncome">Rp0</p>
+          <p class="summary-caption">Total pemasukan bulan ini</p>
+        </div>
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Pengeluaran</p>
+            <div class="summary-icon red">↘</div>
+          </div>
+          <p class="summary-value" id="budgetExpense">Rp0</p>
+          <p class="summary-caption">Total pengeluaran bulan ini</p>
+        </div>
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Sisa Dana</p>
+            <div class="summary-icon gold">◈</div>
+          </div>
+          <p class="summary-value" id="budgetRemaining">Rp0</p>
+          <p class="summary-caption">Dana setelah pengeluaran</p>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Informasi Anggaran</h2>
+          <p>Ringkasan penggunaan anggaranmu.</p>
+        </div>
+      </div>
+
+      <div class="card budget-detail-card">
+        <div class="budget-detail-heading">
+          <strong>Penggunaan Anggaran</strong>
+          <span id="budgetUsageLabel">0%</span>
+        </div>
+
+        <div class="expense-progress budget-large-progress">
+          <div class="expense-progress-fill" id="budgetUsageProgress"></div>
+        </div>
+
+        <div class="budget-detail-footer">
+          <span id="budgetUsedText">Terpakai Rp0</span>
+          <span id="budgetAvailableText">Tersedia Rp0</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- EXPENSE LIMIT PAGE -->
+    <section id="limitPage" class="app-page">
+
+      <div class="page-header">
+        <div>
+          <span class="page-eyebrow">KONTROL KEUANGAN</span>
+          <h1>Batas Pengeluaran</h1>
+          <p>Tentukan batas agar pengeluaran tetap terkendali.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid limit-layout">
+
+        <div class="card form-card">
+          <div class="section-heading">
+            <div>
+              <h2>Atur Batas Pengeluaran</h2>
+              <p>Tentukan batas sesuai kebutuhanmu.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="limitPeriod">Periode Pembatasan</label>
+            <select id="limitPeriod">
+              <option value="daily">Harian</option>
+              <option value="weekly">Mingguan</option>
+              <option value="monthly">Bulanan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label id="limitLabel" for="limitAmount">Batas Pengeluaran Harian (Rp)</label>
+            <input type="number" id="limitAmount" min="0" placeholder="Masukkan nominal batas">
+          </div>
+
+          <button class="main-button" onclick="saveLimit()">Simpan Batas Pengeluaran</button>
+          <p id="limitMessage" class="message"></p>
+        </div>
+
+        <div>
+          <div class="section-heading">
+            <div>
+              <h2>Pemantauan Pengeluaran</h2>
+              <p>Penggunaan batas pengeluaranmu.</p>
+            </div>
+          </div>
+
+          <div id="summaryArea"></div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TRANSACTION PAGE -->
+    <section id="transactionPage" class="app-page">
+
+      <div class="page-header">
+        <div>
+          <span class="page-eyebrow">CATATAN KEUANGAN</span>
+          <h1>Transaksi</h1>
+          <p>Catat dan kelola seluruh aktivitas keuanganmu.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-grid transaction-layout">
+
+        <div class="card form-card">
+          <div class="section-heading">
+            <div>
+              <h2>Catat Pengeluaran</h2>
+              <p>Tambahkan transaksi pengeluaran baru.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="transactionCategory">Kategori Pengeluaran</label>
+            <select id="transactionCategory">
+              <option value="">Pilih kategori pengeluaran</option>
+              <option value="Makanan & Minuman">🍜 Makanan & Minuman</option>
+              <option value="Transportasi">🚗 Transportasi</option>
+              <option value="Belanja">🛍️ Belanja</option>
+              <option value="Pendidikan">📚 Pendidikan</option>
+              <option value="Hiburan">🎮 Hiburan</option>
+              <option value="Kesehatan">💊 Kesehatan</option>
+              <option value="Tagihan">🧾 Tagihan</option>
+              <option value="Lainnya">📦 Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="transactionAmount">Nominal Pengeluaran (Rp)</label>
+            <input type="number" id="transactionAmount" min="1" placeholder="Masukkan nominal">
+          </div>
+
+          <div class="form-group">
+            <label for="transactionDescription">
+              Keterangan <span class="optional-label">(Opsional)</span>
+            </label>
+            <input id="transactionDescription" placeholder="Contoh: Makan siang di kampus">
+          </div>
+
+          <div class="form-group">
+            <label for="transactionDate">Tanggal Transaksi</label>
+            <input type="date" id="transactionDate">
+          </div>
+
+          <button class="main-button" onclick="addTransaction()">+ Simpan Pengeluaran</button>
+          <p id="transactionMessage" class="message"></p>
+        </div>
+
+        <div class="card transaction-summary-card">
+          <div class="section-heading">
+            <div>
+              <h2>Ringkasan Transaksi</h2>
+              <p>Aktivitas pada bulan berjalan.</p>
+            </div>
+          </div>
+
+          <div class="transaction-summary-item">
+            <span>Total Pemasukan</span>
+            <strong class="income-color" id="transactionIncomeSummary">Rp0</strong>
+          </div>
+
+          <div class="transaction-summary-item">
+            <span>Total Pengeluaran</span>
+            <strong class="expense-color" id="transactionExpenseSummary">Rp0</strong>
+          </div>
+
+          <div class="transaction-summary-item">
+            <span>Jumlah Transaksi</span>
+            <strong id="transactionTotalSummary">0</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Riwayat Transaksi</h2>
+          <p>Daftar seluruh transaksi yang telah dicatat.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="transaction-toolbar">
+          <div>
+            <strong class="transaction-list-title">Daftar Transaksi</strong>
+            <div class="transaction-count" id="transactionCount">0 transaksi</div>
+          </div>
+
+          <input type="month" id="transactionMonthFilter" class="month-filter" onchange="renderTransactions()">
+        </div>
+
+        <div id="transactionList" class="transaction-list"></div>
+      </div>
+
+    </section>
+
+    <!-- CHART PAGE -->
+    <section id="chartPage" class="app-page">
+
+      <div class="page-header">
+        <div>
+          <span class="page-eyebrow">ANALISIS KEUANGAN</span>
+          <h1>Grafik Keuangan</h1>
+          <p>Lihat pergerakan pemasukan dan pengeluaranmu.</p>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Pemasukan</p>
+            <div class="summary-icon">↗</div>
+          </div>
+          <p class="summary-value" id="chartIncomeSummary">Rp0</p>
+          <p class="summary-caption">Bulan berjalan</p>
+        </div>
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Pengeluaran</p>
+            <div class="summary-icon red">↘</div>
+          </div>
+          <p class="summary-value" id="chartExpenseSummary">Rp0</p>
+          <p class="summary-caption">Bulan berjalan</p>
+        </div>
+
+        <div class="card summary-card">
+          <div class="summary-top">
+            <p class="summary-label">Selisih</p>
+            <div class="summary-icon gold">◈</div>
+          </div>
+          <p class="summary-value" id="chartBalanceSummary">Rp0</p>
+          <p class="summary-caption">Pemasukan dikurangi pengeluaran</p>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Analisis Pemasukan & Pengeluaran</h2>
+          <p>Atur periode untuk melihat pergerakan keuanganmu.</p>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+
+        <div class="chart-toolbar">
+          <div class="chart-period" role="group" aria-label="Pilih periode grafik">
+            <button type="button" class="active" data-period="daily" onclick="changeChartPeriod('daily',this)">Harian</button>
+            <button type="button" data-period="weekly" onclick="changeChartPeriod('weekly',this)">Mingguan</button>
+            <button type="button" data-period="monthly" onclick="changeChartPeriod('monthly',this)">Bulanan</button>
+          </div>
+
+          <span class="chart-period-label" id="chartPeriodLabel">Tampilan harian</span>
+        </div>
+
+        <p class="chart-description" id="chartMonthLabel">Pergerakan keuangan bulan ini.</p>
+
+        <div class="chart-wrap">
+          <canvas id="financeChart"></canvas>
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <span>TemanUang · Personal Finance</span>
+      <span>Kelola keuangan dengan lebih bijak.</span>
+    </footer>
+
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
