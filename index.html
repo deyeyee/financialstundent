@@ -518,6 +518,154 @@
 
           <button class="main-button" onclick="addTransaction()">+ Simpan Pengeluaran</button>
           <p id="transactionMessage" class="message"></p>
+
+          <!-- FITUR SCAN STRUK DI DALAM FORM PENGELUARAN -->
+          <div class="receipt-scan-card receipt-scan-compact" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-color, #e8ece8);">
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--primary-soft);font-size:18px;flex-shrink:0;">📷</div>
+                <div>
+                  <h3 style="font-size:14px;margin:0 0 3px;">Atau scan struk belanja</h3>
+                  <p style="font-size:12px;margin:0;">Isi transaksi otomatis dari foto struk.</p>
+                </div>
+              </div>
+
+              <div class="receipt-upload-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button
+                  type="button"
+                  class="secondary-button"
+                  style="width:auto;padding:9px 13px;font-size:12px;"
+                  onclick="document.getElementById('receiptCameraInput').click()"
+                >
+                  📷 Ambil Foto
+                </button>
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  style="width:auto;padding:9px 13px;font-size:12px;"
+                  onclick="document.getElementById('receiptGalleryInput').click()"
+                >
+                  🖼️ Pilih Foto
+                </button>
+              </div>
+            </div>
+
+            <input type="file" id="receiptCameraInput" accept="image/*" capture="environment" hidden>
+            <input type="file" id="receiptGalleryInput" accept="image/*" hidden>
+
+            <div id="receiptUploadArea" style="display:none;"></div>
+
+            <div id="receiptPreviewSection" class="receipt-preview-section hidden" style="margin-top:16px;">
+
+              <div class="receipt-preview-heading">
+                <strong>Foto Struk</strong>
+                <button type="button" class="text-button" onclick="removeReceiptPhoto()">Hapus Foto</button>
+              </div>
+
+              <div class="receipt-preview-container">
+                <img id="receiptPreviewImage" src="" alt="Pratinjau foto struk">
+              </div>
+
+              <div class="receipt-file-info">
+                <span id="receiptFileName">Belum ada foto</span>
+                <span id="receiptFileSize"></span>
+              </div>
+
+              <button
+                type="button"
+                class="main-button receipt-scan-button"
+                id="startReceiptScanButton"
+                onclick="startReceiptOCR()"
+              >
+                ✨ Mulai Membaca Struk
+              </button>
+
+              <div id="receiptOCRProgress" class="receipt-ocr-progress hidden">
+
+                <div class="receipt-progress-heading">
+                  <strong id="receiptOCRStatus">Mempersiapkan pemindaian...</strong>
+                  <span id="receiptOCRPercent">0%</span>
+                </div>
+
+                <div class="expense-progress">
+                  <div id="receiptOCRProgressFill" class="expense-progress-fill"></div>
+                </div>
+
+                <p id="receiptOCRDetail">TemanUang sedang membaca informasi pada foto.</p>
+              </div>
+
+            </div>
+
+            <div id="receiptOCRResult" class="receipt-ocr-result hidden">
+
+              <div class="section-heading">
+                <div>
+                  <h3>Hasil Pembacaan Struk</h3>
+                  <p>Periksa dan koreksi informasi sebelum disimpan.</p>
+                </div>
+                <span class="receipt-result-badge">Perlu diperiksa</span>
+              </div>
+
+              <div class="form-group">
+                <label for="receiptMerchant">Nama Toko / Tempat</label>
+                <input type="text" id="receiptMerchant" placeholder="Nama toko atau tempat transaksi">
+              </div>
+
+              <div class="form-group">
+                <label for="receiptAmount">Total Pembayaran (Rp)</label>
+                <input type="number" id="receiptAmount" min="1" placeholder="Nominal transaksi">
+              </div>
+
+              <div class="form-group">
+                <label for="receiptDate">Tanggal Transaksi</label>
+                <input type="date" id="receiptDate">
+              </div>
+
+              <div class="form-group">
+                <label for="receiptCategory">Kategori Pengeluaran</label>
+                <select id="receiptCategory">
+                  <option value="">Pilih kategori</option>
+                  <option value="Makanan & Minuman">🍜 Makanan & Minuman</option>
+                  <option value="Transportasi">🚗 Transportasi</option>
+                  <option value="Belanja">🛍️ Belanja</option>
+                  <option value="Pendidikan">📚 Pendidikan</option>
+                  <option value="Hiburan">🎮 Hiburan</option>
+                  <option value="Kesehatan">💊 Kesehatan</option>
+                  <option value="Tagihan">🧾 Tagihan</option>
+                  <option value="Lainnya">📦 Lainnya</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="receiptDescription">Keterangan</label>
+                <input type="text" id="receiptDescription" placeholder="Keterangan transaksi">
+              </div>
+
+              <div class="form-group">
+                <label for="receiptRawText">Teks yang Terbaca</label>
+                <textarea id="receiptRawText" rows="5" readonly placeholder="Hasil pembacaan OCR akan muncul di sini."></textarea>
+              </div>
+
+              <div class="receipt-result-actions">
+                <button type="button" class="secondary-button" onclick="removeReceiptPhoto()">Batalkan</button>
+                <button type="button" class="main-button" id="saveReceiptTransactionButton" onclick="saveReceiptTransaction()">
+                  ✓ Simpan Transaksi
+                </button>
+              </div>
+
+              <p id="receiptMessage" class="message"></p>
+
+              <p class="receipt-privacy-note">
+                Foto struk akan disimpan bersama transaksi sebagai bukti pembayaran.
+              </p>
+
+            </div>
+
+          </div>
+          <!-- AKHIR FITUR SCAN STRUK -->
+
         </div>
 
         <div class="card transaction-summary-card">
@@ -542,152 +690,6 @@
             <span>Jumlah Transaksi</span>
             <strong id="transactionTotalSummary">0</strong>
           </div>
-        </div>
-
-      </div>
-
-      <!-- SCAN STRUK: POSISI BARU DI BAWAH FORM MANUAL -->
-      <div class="card receipt-scan-card receipt-scan-compact" style="margin-top:24px;padding:18px 20px;">
-
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--primary-soft);font-size:19px;flex-shrink:0;">📷</div>
-            <div>
-              <h2 style="font-size:15px;margin:0 0 3px;">Catat dari Foto Struk</h2>
-              <p style="font-size:12px;margin:0;">Pindai struk untuk mengisi transaksi secara otomatis.</p>
-            </div>
-          </div>
-
-          <div class="receipt-upload-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button
-              type="button"
-              class="secondary-button"
-              style="width:auto;padding:9px 13px;font-size:12px;"
-              onclick="document.getElementById('receiptCameraInput').click()"
-            >
-              📷 Ambil Foto
-            </button>
-
-            <button
-              type="button"
-              class="secondary-button"
-              style="width:auto;padding:9px 13px;font-size:12px;"
-              onclick="document.getElementById('receiptGalleryInput').click()"
-            >
-              🖼️ Pilih Foto
-            </button>
-          </div>
-        </div>
-
-        <input type="file" id="receiptCameraInput" accept="image/*" capture="environment" hidden>
-        <input type="file" id="receiptGalleryInput" accept="image/*" hidden>
-
-        <div id="receiptUploadArea" style="display:none;"></div>
-
-        <div id="receiptPreviewSection" class="receipt-preview-section hidden" style="margin-top:16px;">
-
-          <div class="receipt-preview-heading">
-            <strong>Foto Struk</strong>
-            <button type="button" class="text-button" onclick="removeReceiptPhoto()">Hapus Foto</button>
-          </div>
-
-          <div class="receipt-preview-container">
-            <img id="receiptPreviewImage" src="" alt="Pratinjau foto struk">
-          </div>
-
-          <div class="receipt-file-info">
-            <span id="receiptFileName">Belum ada foto</span>
-            <span id="receiptFileSize"></span>
-          </div>
-
-          <button
-            type="button"
-            class="main-button receipt-scan-button"
-            id="startReceiptScanButton"
-            onclick="startReceiptOCR()"
-          >
-            ✨ Mulai Membaca Struk
-          </button>
-
-          <div id="receiptOCRProgress" class="receipt-ocr-progress hidden">
-
-            <div class="receipt-progress-heading">
-              <strong id="receiptOCRStatus">Mempersiapkan pemindaian...</strong>
-              <span id="receiptOCRPercent">0%</span>
-            </div>
-
-            <div class="expense-progress">
-              <div id="receiptOCRProgressFill" class="expense-progress-fill"></div>
-            </div>
-
-            <p id="receiptOCRDetail">TemanUang sedang membaca informasi pada foto.</p>
-          </div>
-
-        </div>
-
-        <div id="receiptOCRResult" class="receipt-ocr-result hidden">
-
-          <div class="section-heading">
-            <div>
-              <h3>Hasil Pembacaan Struk</h3>
-              <p>Periksa dan koreksi informasi sebelum disimpan.</p>
-            </div>
-            <span class="receipt-result-badge">Perlu diperiksa</span>
-          </div>
-
-          <div class="form-group">
-            <label for="receiptMerchant">Nama Toko / Tempat</label>
-            <input type="text" id="receiptMerchant" placeholder="Nama toko atau tempat transaksi">
-          </div>
-
-          <div class="form-group">
-            <label for="receiptAmount">Total Pembayaran (Rp)</label>
-            <input type="number" id="receiptAmount" min="1" placeholder="Nominal transaksi">
-          </div>
-
-          <div class="form-group">
-            <label for="receiptDate">Tanggal Transaksi</label>
-            <input type="date" id="receiptDate">
-          </div>
-
-          <div class="form-group">
-            <label for="receiptCategory">Kategori Pengeluaran</label>
-            <select id="receiptCategory">
-              <option value="">Pilih kategori</option>
-              <option value="Makanan & Minuman">🍜 Makanan & Minuman</option>
-              <option value="Transportasi">🚗 Transportasi</option>
-              <option value="Belanja">🛍️ Belanja</option>
-              <option value="Pendidikan">📚 Pendidikan</option>
-              <option value="Hiburan">🎮 Hiburan</option>
-              <option value="Kesehatan">💊 Kesehatan</option>
-              <option value="Tagihan">🧾 Tagihan</option>
-              <option value="Lainnya">📦 Lainnya</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="receiptDescription">Keterangan</label>
-            <input type="text" id="receiptDescription" placeholder="Keterangan transaksi">
-          </div>
-
-          <div class="form-group">
-            <label for="receiptRawText">Teks yang Terbaca</label>
-            <textarea id="receiptRawText" rows="5" readonly placeholder="Hasil pembacaan OCR akan muncul di sini."></textarea>
-          </div>
-
-          <div class="receipt-result-actions">
-            <button type="button" class="secondary-button" onclick="removeReceiptPhoto()">Batalkan</button>
-            <button type="button" class="main-button" id="saveReceiptTransactionButton" onclick="saveReceiptTransaction()">
-              ✓ Simpan Transaksi
-            </button>
-          </div>
-
-          <p id="receiptMessage" class="message"></p>
-
-          <p class="receipt-privacy-note">
-            Foto struk akan disimpan bersama transaksi sebagai bukti pembayaran.
-          </p>
-
         </div>
 
       </div>
