@@ -57,7 +57,8 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
   font: inherit;
 }
 
@@ -70,9 +71,9 @@ button {
   display: none !important;
 }
 
-/* ================================
+/* =================================
    TOP HEADER
-================================ */
+================================= */
 
 .topbar {
   position: sticky;
@@ -191,9 +192,9 @@ button {
   display: none;
 }
 
-/* ================================
+/* =================================
    AUTHENTICATION
-================================ */
+================================= */
 
 .auth-area {
   max-width: 1240px;
@@ -287,9 +288,9 @@ button {
   margin-top: 20px;
 }
 
-/* ================================
+/* =================================
    APPLICATION LAYOUT
-================================ */
+================================= */
 
 .app-layout {
   max-width: 1600px;
@@ -300,9 +301,9 @@ button {
   align-items: stretch;
 }
 
-/* ================================
+/* =================================
    SIDEBAR
-================================ */
+================================= */
 
 .sidebar {
   width: 250px;
@@ -434,13 +435,13 @@ button {
   display: none;
 }
 
-/* ================================
-   MAIN CONTENT & PAGE
-================================ */
+/* =================================
+   MAIN CONTENT
+================================= */
 
 .main-content {
   min-width: 0;
-  padding: 34px 38px 35px;
+  padding: 34px 38px 90px;
   animation: fadeUp .35s ease both;
 }
 
@@ -537,9 +538,9 @@ button {
   text-decoration: underline;
 }
 
-/* ================================
+/* =================================
    CARD
-================================ */
+================================= */
 
 .card {
   background: var(--surface);
@@ -554,9 +555,9 @@ button {
   border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
 }
 
-/* ================================
+/* =================================
    BUDGET HERO
-================================ */
+================================= */
 
 .budget-hero {
   background: linear-gradient(120deg, #285D4F, #3E806B);
@@ -575,7 +576,7 @@ button {
   border-radius: var(--radius);
 }
 
-.budget-hero:before {
+.budget-hero::before {
   content: "";
   position: absolute;
   width: 230px;
@@ -586,7 +587,7 @@ button {
   top: -140px;
 }
 
-.budget-hero:after {
+.budget-hero::after {
   content: "";
   position: absolute;
   width: 180px;
@@ -642,9 +643,9 @@ button {
   background: rgba(255,255,255,.24);
 }
 
-/* ================================
+/* =================================
    SUMMARY
-================================ */
+================================= */
 
 .summary-grid {
   display: grid;
@@ -746,9 +747,9 @@ button {
   color: var(--danger);
 }
 
-/* ================================
+/* =================================
    DASHBOARD DETAILS
-================================ */
+================================= */
 
 .dashboard-lower-grid {
   display: grid;
@@ -797,9 +798,9 @@ button {
   margin-top: 15px;
 }
 
-/* ================================
+/* =================================
    FORMS
-================================ */
+================================= */
 
 .dashboard-grid {
   display: grid;
@@ -825,7 +826,8 @@ label {
 }
 
 input,
-select {
+select,
+textarea {
   width: 100%;
   padding: 12px 13px;
   border: 1px solid var(--border);
@@ -838,23 +840,30 @@ select {
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-soft);
 }
 
-input::placeholder {
+input::placeholder,
+textarea::placeholder {
   color: var(--muted);
 }
 
-input[type=number] {
+input[type="number"] {
   appearance: textfield;
   -moz-appearance: textfield;
 }
 
-input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button {
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
 }
 
 .main-button {
@@ -882,6 +891,7 @@ input[type=number]::-webkit-outer-spin-button {
   border-radius: 10px;
   font-size: 12px;
   font-weight: 700;
+  transition: .2s;
 }
 
 .secondary-button:hover {
@@ -922,9 +932,9 @@ input[type=number]::-webkit-outer-spin-button {
   font-weight: 400;
 }
 
-/* ================================
+/* =================================
    LIMIT MONITORING
-================================ */
+================================= */
 
 .limit-info {
   border: 1px solid var(--border);
@@ -963,9 +973,9 @@ input[type=number]::-webkit-outer-spin-button {
   background: var(--danger);
 }
 
-/* ================================
+/* =================================
    BUDGET DETAILS
-================================ */
+================================= */
 
 .budget-detail-card {
   margin-top: 5px;
@@ -999,9 +1009,9 @@ input[type=number]::-webkit-outer-spin-button {
   font-size: 11px;
 }
 
-/* ================================
+/* =================================
    TRANSACTIONS
-================================ */
+================================= */
 
 .transaction-toolbar {
   display: flex;
@@ -1152,9 +1162,299 @@ input[type=number]::-webkit-outer-spin-button {
   overflow-wrap: anywhere;
 }
 
-/* ================================
+/* =================================
+   SCAN RECEIPT BUTTONS
+================================= */
+
+.scan-button,
+[data-scan-button] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 10px 16px;
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.scan-button:hover,
+[data-scan-button]:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(53,111,96,.16);
+}
+
+.scan-button:active,
+[data-scan-button]:active {
+  transform: scale(.98);
+}
+
+/* =================================
+   SCAN RECEIPT MODAL
+================================= */
+
+#scanReceiptModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(12, 24, 19, .62);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  overflow-y: auto;
+  animation: fadeIn .2s ease both;
+}
+
+#scanReceiptModal.hidden {
+  display: none !important;
+}
+
+.scan-modal-content,
+.scan-modal,
+.scan-receipt-content {
+  width: 100%;
+  max-width: 620px;
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 25px 80px rgba(0,0,0,.22);
+  animation: modalUp .25s ease both;
+}
+
+.scan-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.scan-modal-header h2,
+.scan-modal-content h2,
+.scan-receipt-content h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 7px;
+}
+
+.scan-modal-header p,
+.scan-modal-content p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.scan-close,
+.scan-modal-close {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 18px;
+}
+
+.scan-close:hover,
+.scan-modal-close:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.scan-upload-area {
+  border: 1.5px dashed var(--border);
+  border-radius: 16px;
+  padding: 25px 18px;
+  text-align: center;
+  background: var(--surface-alt);
+  transition: .2s;
+}
+
+.scan-upload-area:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.scan-upload-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 25px;
+}
+
+.scan-upload-area strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.scan-upload-area p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.scan-upload-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.scan-upload-actions button {
+  min-width: 130px;
+}
+
+#scanReceiptPreview {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 13px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  margin: 15px 0;
+}
+
+.scan-preview,
+.scan-preview-container {
+  width: 100%;
+  text-align: center;
+}
+
+.scan-status,
+#scanReceiptStatus {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.scan-progress,
+#scanReceiptProgress {
+  width: 100%;
+  height: 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin: 12px 0 18px;
+}
+
+.scan-progress-fill,
+#scanReceiptProgressFill {
+  width: 0;
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--primary), #78B6A0);
+  transition: width .25s ease;
+}
+
+#scanReceiptReview {
+  margin-top: 20px;
+}
+
+#scanReceiptReview.hidden {
+  display: none !important;
+}
+
+.scan-review-heading {
+  margin: 20px 0 15px;
+}
+
+.scan-review-heading h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.scan-review-heading p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.scan-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.scan-review-grid .form-group {
+  margin-bottom: 10px;
+}
+
+.scan-review-grid .form-group.full {
+  grid-column: 1 / -1;
+}
+
+.scan-review-grid label {
+  font-size: 11px;
+}
+
+.scan-review-grid input,
+.scan-review-grid select {
+  min-width: 0;
+}
+
+.scan-save-button,
+#scanReceiptSave {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.scan-hint {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.scan-error {
+  padding: 12px 14px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.scan-success {
+  padding: 12px 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =================================
    CHART
-================================ */
+================================= */
 
 .chart-card {
   padding: 22px;
@@ -1217,14 +1517,9 @@ input[type=number]::-webkit-outer-spin-button {
   font-weight: 600;
 }
 
-/* ================================
+/* =================================
    FLOATING TRANSACTION BUTTON
-================================ */
-
-
-/* ================================
-   FLOATING TRANSACTION BUTTON
-================================ */
+================================= */
 
 .floating-transaction-button {
   position: fixed !important;
@@ -1234,38 +1529,28 @@ input[type=number]::-webkit-outer-spin-button {
   top: auto !important;
   transform: translateX(-50%) !important;
   z-index: 9999;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-
   width: fit-content;
   max-width: calc(100vw - 36px);
   min-height: 54px;
   padding: 0 21px;
-
   border: 0;
   border-radius: 999px;
-
   background: var(--primary);
   color: #FFFFFF;
-
-  box-shadow: 0 10px 28px rgba(35, 68, 55, .24);
-
+  box-shadow: 0 10px 28px rgba(35,68,55,.24);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
-
-  transition:
-    background .2s ease,
-    box-shadow .2s ease,
-    opacity .2s ease;
+  transition: background .2s ease, box-shadow .2s ease, opacity .2s ease;
 }
 
 .floating-transaction-button:hover {
   background: var(--primary-dark);
-  box-shadow: 0 13px 32px rgba(35, 68, 55, .3);
+  box-shadow: 0 13px 32px rgba(35,68,55,.3);
 }
 
 .floating-transaction-button:active {
@@ -1289,36 +1574,9 @@ input[type=number]::-webkit-outer-spin-button {
   line-height: 1;
 }
 
-/* MOBILE */
-@media (max-width: 700px) {
-  .floating-transaction-button {
-    left: 50% !important;
-    right: auto !important;
-    bottom: 18px !important;
-    transform: translateX(-50%) !important;
-    min-height: 50px;
-    padding: 0 17px;
-    font-size: 12px;
-  }
-}
-
-/* SMALL MOBILE */
-@media (max-width: 380px) {
-  .floating-transaction-button {
-    left: 50% !important;
-    right: auto !important;
-    bottom: 14px !important;
-    transform: translateX(-50%) !important;
-    min-height: 47px;
-    padding: 0 14px;
-    font-size: 11px;
-  }
-}
-
-
-/* ================================
-   ANIMATION
-================================ */
+/* =================================
+   ANIMATIONS
+================================= */
 
 @keyframes fadeUp {
   from {
@@ -1331,9 +1589,25 @@ input[type=number]::-webkit-outer-spin-button {
   }
 }
 
-/* ================================
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =================================
    TABLET
-================================ */
+================================= */
 
 @media (max-width: 1100px) {
   .app-layout {
@@ -1347,7 +1621,7 @@ input[type=number]::-webkit-outer-spin-button {
   }
 
   .main-content {
-    padding: 28px 24px;
+    padding: 28px 24px 90px;
   }
 
   .dashboard-grid {
@@ -1359,12 +1633,11 @@ input[type=number]::-webkit-outer-spin-button {
   }
 }
 
-/* ================================
+/* =================================
    MOBILE
-================================ */
+================================= */
 
 @media (max-width: 700px) {
-
   .topbar-inner {
     min-height: 67px;
     padding: 10px 15px;
@@ -1451,7 +1724,7 @@ input[type=number]::-webkit-outer-spin-button {
   }
 
   .main-content {
-    padding: 23px 15px 30px;
+    padding: 23px 15px 90px;
   }
 
   .welcome-row {
@@ -1560,19 +1833,50 @@ input[type=number]::-webkit-outer-spin-button {
     align-items: flex-start;
   }
 
-  /* FLOATING BUTTON MOBILE */
   .floating-transaction-button {
-    right: 16px !important;
+    left: 50% !important;
+    right: auto !important;
     bottom: 18px !important;
+    transform: translateX(-50%) !important;
     min-height: 50px;
     padding: 0 17px;
     font-size: 12px;
   }
+
+  #scanReceiptModal {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .scan-modal-content,
+  .scan-modal,
+  .scan-receipt-content {
+    max-height: 92vh;
+    border-radius: 20px 20px 14px 14px;
+    padding: 20px 16px;
+  }
+
+  .scan-review-grid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .scan-review-grid .form-group.full {
+    grid-column: auto;
+  }
+
+  .scan-upload-actions {
+    flex-direction: column;
+  }
+
+  .scan-upload-actions button {
+    width: 100%;
+  }
 }
 
-/* ================================
+/* =================================
    SMALL MOBILE
-================================ */
+================================= */
 
 @media (max-width: 380px) {
   .brand-subtitle {
@@ -1607,17 +1911,19 @@ input[type=number]::-webkit-outer-spin-button {
   }
 
   .floating-transaction-button {
-    right: 12px !important;
+    left: 50% !important;
+    right: auto !important;
     bottom: 14px !important;
+    transform: translateX(-50%) !important;
     min-height: 47px;
     padding: 0 14px;
     font-size: 11px;
   }
 }
 
-/* ================================
+/* =================================
    REDUCED MOTION
-================================ */
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
